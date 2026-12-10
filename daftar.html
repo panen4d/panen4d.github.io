@@ -1,45 +1,38 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#4a3a1e">
-<title>PANEN4D — Pendaftaran Demo</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#21190f">
+<title>PANEN4D — Daftar Akun Demo</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#171717;color:#fff;font-family:system-ui,Arial,sans-serif}
-header{background:#4a3a1e;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
-.logo{font:900 29px Georgia,serif;color:#f6e7b6;text-shadow:2px 3px #17120a}
-nav{display:flex;gap:14px}nav a{color:#fff;text-decoration:none;font-weight:700}
-main{max-width:520px;margin:30px auto;padding:18px}
-.card{background:#302719;border:1px solid #806b43;border-radius:14px;padding:22px}
-h1{margin:0 0 8px;color:#f4d994}p{color:#d1c7b3;line-height:1.5}
-label{display:block;margin:14px 0 6px;font-weight:700}
-input{width:100%;padding:13px;border-radius:8px;border:1px solid #9b855d;background:#fff8e8;color:#241b0c;font-size:16px}
-button{width:100%;margin-top:18px;padding:13px;border:0;border-radius:9px;background:#d2a94e;color:#201708;font-size:16px;font-weight:900}
-.notice{font-size:12px;color:#c9c0b1;margin-top:14px}
-#result{margin-top:12px;color:#f4d994;font-weight:700;min-height:22px}
-</style>
-</head>
+:root{--bg:#100f0d;--gold:#d7b66c;--gold2:#f4dfa7;--line:#65502d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,Arial,sans-serif;min-height:100vh;padding-bottom:30px}
+header{background:#271d11;border-bottom:1px solid #80663a;padding:15px 18px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:900 29px Georgia,serif;color:var(--gold2);text-decoration:none;text-shadow:2px 3px #090705}.logo small{display:block;text-align:center;font:800 8px system-ui;letter-spacing:3px;color:#fff;margin-top:4px}
+nav{display:flex;gap:14px}nav a{color:#fff;text-decoration:none;font-weight:800;font-size:13px}
+main{max-width:560px;margin:30px auto;padding:0 16px}
+.card{background:linear-gradient(145deg,#2b2115,#1b1711);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 14px 35px #0005}
+.eyebrow{color:var(--gold2);font-size:11px;font-weight:900;letter-spacing:2px}
+h1{margin:8px 0;color:#f4d994;font:900 32px Georgia,serif}
+p{color:#d1c7b3;line-height:1.6;font-size:14px}
+label{display:block;margin:16px 0 7px;font-weight:800;font-size:13px}
+input{width:100%;padding:14px;border-radius:9px;border:1px solid #9b855d;background:#fff8e8;color:#241b0c;font-size:16px}
+button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:9px;background:var(--gold);color:#201708;font-size:15px;font-weight:900}
+#result{margin-top:13px;color:var(--gold2);font-weight:800;min-height:22px}
+.notice{font-size:12px;color:#bdb4a3;border-top:1px solid #54432a;padding-top:14px;margin-top:20px}
+</style></head>
 <body>
-<header><div class="logo">PANEN4D</div><nav><a href="index.html">Beranda</a><a href="daftar.html">Pendaftaran</a></nav></header>
+<header><a class="logo" href="index.html">PANEN4D<small>ARCADE DEMO</small></a><nav><a href="index.html">Beranda</a><a href="daftar.html">Daftar Demo</a></nav></header>
 <main><section class="card">
-<h1>Pendaftaran Akun Demo</h1>
-<p>Buat profil lokal untuk mencoba tampilan website PANEN4D. Formulir ini belum terhubung ke server atau database.</p>
+<div class="eyebrow">BUAT PROFIL LOKAL</div><h1>Pendaftaran Demo</h1>
+<p>Buat nama panggilan untuk mencoba tampilan profil PANEN4D. Formulir ini hanya simulasi di perangkatmu.</p>
 <form id="signup">
-<label for="username">Nama pengguna</label>
-<input id="username" name="username" minlength="3" maxlength="24" required placeholder="Masukkan nama pengguna">
-<label for="email">Email (opsional)</label>
-<input id="email" name="email" type="email" placeholder="nama@email.com">
-<button type="submit">Buat Profil Demo</button>
+<label for="username">Nama pengguna / panggilan</label><input id="username" minlength="3" maxlength="24" required placeholder="Contoh: pemaindemo">
+<button type="submit">BUAT PROFIL DEMO</button>
 </form>
 <div id="result" role="status"></div>
-<p class="notice">Penting: ini hanya demonstrasi antarmuka. Data tidak dikirim atau disimpan. Jangan masukkan kata sandi atau data pribadi. Pendaftaran akun sungguhan memerlukan backend aman, kebijakan privasi, dan pengamanan data.</p>
+<p class="notice">Privasi: data formulir tidak dikirim ke server dan tidak disimpan sebagai akun online. Jangan masukkan kata sandi, nomor rekening, atau informasi pribadi. Halaman ini bukan layanan deposit, penarikan, taruhan, atau pembayaran.</p>
 </section></main>
 <script>
-document.getElementById('signup').addEventListener('submit',function(e){
-e.preventDefault();
-const name=document.getElementById('username').value.trim();
-document.getElementById('result').textContent='Profil demo "'+name+'" siap dicoba. Belum ada akun online yang dibuat.';
-});
+document.getElementById('signup').addEventListener('submit',function(e){e.preventDefault();const n=document.getElementById('username').value.trim();document.getElementById('result').textContent='Profil demo "'+n+'" siap dicoba. Tidak ada akun online yang dibuat.';});
 </script>
 </body></html>
