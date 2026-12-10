@@ -1,175 +1,41 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#21190f">
-<meta name="description" content="PANEN4D Arcade Demo — permainan mini dan hiburan dengan poin virtual.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#21190f">
+<meta name="description" content="PANEN4D Arcade Demo — katalog permainan mini, profil lokal, dan poin virtual tanpa transaksi uang.">
 <title>PANEN4D — Arcade Demo</title>
 <style>
-:root{--bg:#100f0d;--panel:#211b13;--panel2:#302416;--gold:#d7b66c;--gold2:#f4dfa7;--cream:#fff5dc;--muted:#bdb4a3;--line:#65502d;--purple:#98799a}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding-bottom:76px}
-a{color:inherit}
-.topbar{position:sticky;top:0;z-index:20;background:rgba(39,29,17,.97);border-bottom:1px solid #80663a;backdrop-filter:blur(12px)}
-.topbar-inner{max-width:1100px;margin:auto;min-height:76px;padding:12px 18px;display:flex;align-items:center;gap:16px}
-.brand{font-family:Georgia,serif;font-weight:900;font-size:clamp(24px,5vw,34px);letter-spacing:-1.5px;color:var(--gold2);text-shadow:2px 3px #090705;text-decoration:none;line-height:1}
-.brand small{display:block;text-align:center;font:800 8px system-ui;letter-spacing:3px;color:#fff;margin-top:5px}
-.top-spacer{flex:1}
-.points{white-space:nowrap;background:#fff;color:#332614;border-radius:999px;padding:10px 14px;font-weight:900;font-size:13px;box-shadow:inset 0 0 0 1px #e9d9b5}
-.navlinks{display:flex;align-items:center;gap:8px}
-.navlinks a{font-size:13px;text-decoration:none;font-weight:800;padding:10px 13px;border-radius:9px}
-.navlinks .active{background:var(--gold);color:#24190b}
-.menu-btn{display:none;background:transparent;color:white;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:21px}
-main{max-width:1100px;margin:auto;padding:16px 18px}
-.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 16px}
-.quick-actions button{border:1px solid #e8d8b7;border-radius:12px;padding:15px 10px;background:linear-gradient(135deg,#68512b,#392811);color:white;font-weight:900;font-size:15px}
-.quick-actions button:last-child{background:linear-gradient(135deg,#403017,#211707)}
-.ticker{background:#4a3920;border:1px solid #6d5730;border-radius:9px;padding:10px 14px;color:#f8eacb;font-size:13px;overflow:hidden;white-space:nowrap;margin-bottom:16px}
-.hero{position:relative;overflow:hidden;border:1px solid #a98b4e;border-radius:17px;min-height:220px;padding:30px 24px;display:flex;align-items:center;justify-content:space-between;background:radial-gradient(circle at 82% 25%,#98713a 0,transparent 29%),linear-gradient(120deg,#65502e,#302315 58%,#17120c);box-shadow:0 14px 35px #0005}
-.hero:after{content:"✦";position:absolute;right:12%;top:5%;font-size:110px;color:#f4dfa7;opacity:.12}
-.hero-copy{position:relative;z-index:1;max-width:600px}
-.eyebrow{color:#f3d99b;font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
-.hero h1{font:900 clamp(36px,7vw,62px) Georgia,serif;color:#fff0c7;text-shadow:3px 4px #211506;margin:8px 0}
-.hero p{color:#f3e7cf;max-width:490px;line-height:1.6;margin:0 0 18px}
-.hero-cta{display:inline-block;text-decoration:none;background:var(--gold);color:#24190b;border-radius:9px;padding:12px 17px;font-weight:900}
-.hero-art{font-size:clamp(70px,13vw,120px);filter:drop-shadow(0 12px 12px #090705);padding:0 24px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 12px}
-.section-head h2{font-size:16px;letter-spacing:.4px;margin:0}
-.section-head span{font-size:12px;color:var(--muted)}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.category{border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#42321c,#241b10);padding:15px 8px;text-align:center;color:#f8edda;font-weight:700;font-size:13px}
-.category b{display:block;font-size:31px;margin-bottom:7px}
-.category.active{outline:2px solid var(--gold);background:linear-gradient(145deg,#796039,#49351b)}
-.provider-strip{display:flex;gap:10px;overflow-x:auto;padding:3px 2px 12px;scrollbar-width:thin}
-.provider{flex:0 0 110px;min-height:88px;border:1px solid var(--line);border-radius:12px;background:#281f14;color:white;display:grid;place-items:center;gap:4px;font-weight:900;font-size:11px}
-.provider span{font-size:27px}
-.provider.active{background:#6a532d;outline:2px solid var(--gold)}
-.search-wrap{position:relative;margin:8px 0 14px}
-.search-wrap input{width:100%;border:1px solid #8e7955;border-radius:11px;background:#fffaf0;color:#241a0c;padding:15px 48px 15px 16px;font-size:16px}
-.search-wrap span{position:absolute;right:16px;top:11px;color:#281d0d;font-size:23px}
-.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.catalog-card{min-width:0;background:#211a12;border:1px solid #59472c;border-radius:13px;padding:9px;box-shadow:0 8px 18px #0003}
-.art{height:145px;border-radius:9px;display:grid;place-items:center;text-align:center;padding:10px;font-family:Georgia,serif;font-size:clamp(18px,4vw,25px);font-weight:900;text-shadow:2px 2px 5px #160d05;border:1px solid #b79a5a;overflow:hidden}
-.art.empire{background:radial-gradient(circle at 50% 28%,#ffe88c,#c16a20 49%,#3b1d0a);color:#fff3c6}
-.art.mahjong{background:linear-gradient(135deg,#f4dc67,#b95713 52%,#f9edb1);color:#5a2608}
-.art.mahjong2{background:linear-gradient(135deg,#55d58a,#b5a333 50%,#315d20);color:#fff4c5}
-.art.ape{background:linear-gradient(135deg,#f04bb8,#6122a2 60%,#21134b);color:#ffe4ff}
-.game-name{font-weight:900;font-size:14px;margin:9px 2px 2px}
-.provider-name{font-size:12px;color:#c9c0b1;margin:0 2px 9px}
-.favorite{width:100%;border:1px solid #e1c8df;border-radius:999px;background:#866d88;color:white;padding:9px 5px;font-weight:800;font-size:13px}
-.favorite.on{background:var(--gold);color:#251a0c;border-color:#f3dfab}
-.empty-games{grid-column:1/-1;text-align:center;color:#d8ccb7;padding:25px}
-.panel{margin-top:20px;background:linear-gradient(145deg,#2b2115,#1b1711);border:1px solid #66502e;border-radius:14px;padding:18px}
-.panel h2{margin:0 0 7px;color:var(--gold2);font-size:18px}
-.panel p{color:#d0c5b1;font-size:13px;line-height:1.5}
-.field{width:100%;padding:13px;border-radius:9px;border:1px solid #9b855d;background:#fff8e8;color:#241b0c;margin:6px 0 10px;font-size:16px}
-.primary{background:var(--gold);border:0;border-radius:9px;color:#201708;padding:12px 18px;font-weight:900}
-.profile-line{color:#e8d8b5;font-size:13px;margin:8px 0}
-.game-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.game-tabs button{background:#514126;color:#fff;border:1px solid #9b855d;border-radius:8px;padding:10px 12px;font-weight:700}
-.game-tabs button.selected{background:var(--gold);color:#211707}
-.game{margin-top:12px;background:linear-gradient(145deg,#302719,#1d1710);border:1px solid #806b43;border-radius:14px;padding:17px;text-align:center}
-.game h2{margin:0 0 7px;color:var(--gold2)}
-.reels{display:flex;justify-content:center;gap:9px;margin:16px auto}
-.reel{width:27%;max-width:105px;height:88px;border-radius:10px;background:linear-gradient(#fff8df,#d6c18d);color:#34250e;display:grid;place-items:center;font-size:45px;box-shadow:inset 0 0 0 3px #9b7b3e}
-.spin{background:var(--gold);border:0;border-radius:9px;color:#201708;font-size:17px;font-weight:900;padding:13px 35px}
-.spin:disabled{opacity:.55}
-.notice{font-size:12px;color:#c9c0b1;line-height:1.5;margin-top:12px}
-.status{min-height:24px;color:var(--gold2);font-weight:800;font-size:13px}
-.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin:14px auto}
-.tile{min-height:62px;border:1px solid #9b855d;border-radius:9px;background:#f0dfb6;color:#2d210c;font-size:26px;font-weight:800}
-.tile:disabled{opacity:1}.hidden{display:none}
-.bottom-nav{position:fixed;z-index:25;bottom:0;left:0;right:0;background:#352818;border-top:1px solid #80663a;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
-.bottom-nav a{color:#f6eddd;text-decoration:none;text-align:center;font-size:11px;min-width:54px}
-.bottom-nav b{display:block;font-size:21px;margin-bottom:2px}
-.footer-note{text-align:center;color:#9e9586;font-size:11px;padding:18px 8px}
-.hidden-card{display:none!important}
-@media(min-width:760px){main{padding:22px 24px}.catalog{grid-template-columns:repeat(4,minmax(0,1fr))}.art{height:150px}.hero{min-height:250px}.quick-actions{max-width:650px}}
-@media(max-width:560px){.topbar-inner{gap:9px;padding:10px 12px}.brand{font-size:25px}.points{font-size:11px;padding:9px}.navlinks{display:none}.menu-btn{display:block}main{padding:12px}.hero{min-height:190px;padding:22px 17px}.hero-art{padding:0 2px}.hero p{font-size:13px}.categories{grid-template-columns:repeat(2,1fr)}.catalog{gap:9px}.catalog-card{padding:7px}.art{height:115px}.game-name{font-size:13px}.quick-actions button{font-size:13px;padding:14px 6px}.section-head{margin-top:21px}}
-</style>
-</head>
+:root{--bg:#100f0d;--panel:#211b13;--panel2:#302416;--gold:#d7b66c;--gold2:#f4dfa7;--cream:#fff5dc;--muted:#bdb4a3;--line:#65502d;--green:#a9d18e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding-bottom:82px}a{color:inherit}.topbar{position:sticky;top:0;z-index:20;background:rgba(39,29,17,.97);border-bottom:1px solid #80663a;backdrop-filter:blur(12px)}.topbar-inner{max-width:1120px;margin:auto;min-height:72px;padding:11px 18px;display:flex;align-items:center;gap:14px}.brand{font:900 clamp(24px,5vw,34px) Georgia,serif;letter-spacing:-1.5px;color:var(--gold2);text-shadow:2px 3px #090705;text-decoration:none;line-height:1}.brand small{display:block;text-align:center;font:800 8px system-ui;letter-spacing:3px;color:#fff;margin-top:5px}.spacer{flex:1}.points{white-space:nowrap;background:#fff;color:#332614;border-radius:999px;padding:10px 14px;font-weight:900;font-size:13px}.navlinks{display:flex;align-items:center;gap:7px}.navlinks a{font-size:13px;text-decoration:none;font-weight:800;padding:10px 12px;border-radius:9px}.navlinks a.active,.navlinks a:hover{background:var(--gold);color:#24190b}.menu-btn{display:none;background:transparent;color:white;border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:21px}main{max-width:1120px;margin:auto;padding:17px 18px}.ticker{background:#4a3920;border:1px solid #6d5730;border-radius:9px;padding:10px 14px;color:#f8eacb;font-size:13px;overflow:hidden;white-space:nowrap;margin-bottom:15px}.hero{position:relative;overflow:hidden;border:1px solid #a98b4e;border-radius:17px;min-height:225px;padding:30px 25px;display:flex;align-items:center;justify-content:space-between;background:radial-gradient(circle at 82% 25%,#98713a 0,transparent 29%),linear-gradient(120deg,#65502e,#302315 58%,#17120c);box-shadow:0 14px 35px #0005}.hero:after{content:'✦';position:absolute;right:12%;top:2%;font-size:120px;color:#f4dfa7;opacity:.12}.hero-copy{position:relative;z-index:1;max-width:650px}.eyebrow{color:#f3d99b;font-size:11px;font-weight:900;letter-spacing:3px}.hero h1{font:900 clamp(36px,7vw,62px) Georgia,serif;color:#fff0c7;text-shadow:3px 4px #211506;margin:8px 0}.hero p{color:#f3e7cf;max-width:510px;line-height:1.6;margin:0 0 18px}.btn{display:inline-block;text-decoration:none;background:var(--gold);color:#24190b;border:0;border-radius:9px;padding:12px 17px;font-weight:900;cursor:pointer}.btn.secondary{background:#403017;color:#fff;border:1px solid #a88b53}.hero-art{font-size:clamp(75px,14vw,125px);filter:drop-shadow(0 12px 12px #090705);padding:0 24px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.quick a{display:block;text-align:center;text-decoration:none;border:1px solid #e8d8b7;border-radius:12px;padding:15px 10px;background:linear-gradient(135deg,#68512b,#392811);color:white;font-weight:900}.quick a:last-child{background:linear-gradient(135deg,#403017,#211707)}.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 12px}.section-head h2{font-size:16px;letter-spacing:.4px;margin:0}.section-head span{font-size:12px;color:var(--muted)}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.category{border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#42321c,#241b10);padding:15px 8px;text-align:center;color:#f8edda;font-weight:700;font-size:13px}.category b{display:block;font-size:30px;margin-bottom:7px}.category.active{outline:2px solid var(--gold);background:linear-gradient(145deg,#796039,#49351b)}.providers{display:flex;gap:10px;overflow:auto;padding:3px 2px 12px}.provider{flex:0 0 108px;min-height:78px;border:1px solid var(--line);border-radius:12px;background:#281f14;color:white;display:grid;place-items:center;font-weight:900;font-size:11px}.provider span{font-size:25px}.provider.active{background:#6a532d;outline:2px solid var(--gold)}.search{margin:8px 0 14px}.search input,.field{width:100%;border:1px solid #8e7955;border-radius:11px;background:#fffaf0;color:#241a0c;padding:14px 15px;font-size:16px}.catalog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.game-card{min-width:0;background:#211a12;border:1px solid #59472c;border-radius:13px;padding:9px;box-shadow:0 8px 18px #0003}.art{height:142px;border-radius:9px;display:grid;place-items:center;text-align:center;padding:10px;font-family:Georgia,serif;font-size:23px;font-weight:900;text-shadow:2px 2px 5px #160d05;border:1px solid #b79a5a}.art.a{background:radial-gradient(circle at 50% 28%,#ffe88c,#c16a20 49%,#3b1d0a);color:#fff3c6}.art.b{background:linear-gradient(135deg,#f4dc67,#b95713 52%,#f9edb1);color:#5a2608}.art.c{background:linear-gradient(135deg,#55d58a,#b5a333 50%,#315d20);color:#fff4c5}.art.d{background:linear-gradient(135deg,#f04bb8,#6122a2 60%,#21134b);color:#ffe4ff}.art.e{background:linear-gradient(135deg,#5ec5d6,#275b9a 55%,#17213e);color:white}.art.f{background:linear-gradient(135deg,#a4c95d,#466b2c 55%,#24361a);color:#fff}.game-name{font-weight:900;font-size:14px;margin:9px 2px 2px}.provider-name{font-size:12px;color:#c9c0b1;margin:0 2px 9px}.tag{display:inline-block;background:#44351f;color:#f6dfaa;padding:4px 7px;border-radius:20px;font-size:10px;margin:2px}.panel{margin-top:18px;background:linear-gradient(145deg,#2b2115,#1b1711);border:1px solid #66502e;border-radius:14px;padding:17px}.panel h2{margin:0 0 7px;color:var(--gold2);font-size:18px}.panel p{color:#d0c5b1;font-size:13px;line-height:1.5}.profile-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.profile-line{color:#e8d8b5;font-size:13px;margin:8px 0}.history{width:100%;border-collapse:collapse;font-size:12px}.history td,.history th{text-align:left;padding:9px 6px;border-bottom:1px solid #59472c}.history th{color:var(--gold2)}.positive{color:var(--green)}.gamebox{margin-top:12px;background:linear-gradient(145deg,#302719,#1d1710);border:1px solid #806b43;border-radius:14px;padding:17px;text-align:center}.gamebox h2{margin:0 0 7px;color:var(--gold2)}.game-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.game-tabs button{background:#514126;color:#fff;border:1px solid #9b855d;border-radius:8px;padding:10px 12px;font-weight:700;cursor:pointer}.game-tabs button.selected{background:var(--gold);color:#211707}.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin:14px auto}.tile{min-height:62px;border:1px solid #9b855d;border-radius:9px;background:#f0dfb6;color:#2d210c;font-size:26px;font-weight:800}.tile:disabled{opacity:1}.status{min-height:25px;color:var(--gold2);font-weight:800;font-size:13px}.choice{border:1px solid #9b855d;background:#514126;color:#fff;padding:10px 14px;border-radius:8px;margin:4px;cursor:pointer}.hidden{display:none!important}.footer{text-align:center;color:#9e9586;font-size:11px;padding:20px 8px;line-height:1.6}.bottom-nav{position:fixed;z-index:25;bottom:0;left:0;right:0;background:#352818;border-top:1px solid #80663a;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.bottom-nav a{color:#f6eddd;text-decoration:none;text-align:center;font-size:11px;min-width:54px}.bottom-nav b{display:block;font-size:21px;margin-bottom:2px}.notice{font-size:11px;color:#bdb4a3;line-height:1.5}.empty{grid-column:1/-1;text-align:center;padding:25px;color:#d8ccb7}
+@media(max-width:760px){.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.art{height:125px}.profile-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.topbar-inner{gap:8px;padding:10px 12px}.brand{font-size:25px}.points{font-size:10px;padding:9px}.navlinks.desktop{display:none}.menu-btn{display:block}main{padding:12px}.hero{min-height:185px;padding:20px 15px}.hero-art{padding:0 1px}.hero p{font-size:13px}.categories{grid-template-columns:repeat(2,1fr)}.quick a{font-size:13px;padding:14px 6px}.catalog{gap:9px}.game-card{padding:7px}.art{height:112px;font-size:19px}.section-head{margin-top:21px}}
+</style></head>
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="index.html">PANEN4D<small>ARCADE DEMO</small></a>
-    <div class="top-spacer"></div>
-    <div class="points">🪙 <span id="credits">1.000</span> POIN DEMO</div>
-    <nav class="navlinks"><a class="active" href="#home">Beranda</a><a href="daftar.html">Daftar Demo</a><a href="#games">Permainan</a></nav>
-    <button class="menu-btn" aria-label="Buka menu" onclick="toggleMenu()">☰</button>
-  </div>
-  <nav id="mobileMenu" class="navlinks" style="display:none;max-width:1100px;margin:auto;padding:0 14px 12px;justify-content:flex-end"><a href="#home" onclick="toggleMenu()">Beranda</a><a href="daftar.html">Daftar Demo</a><a href="#games" onclick="toggleMenu()">Permainan</a></nav>
-</header>
-<main id="home">
-  <div class="quick-actions">
-    <button onclick="document.getElementById('spinGame').scrollIntoView({behavior:'smooth'})">＋ COBA ARCADE DEMO</button>
-    <button onclick="alert('Poin ini hanya simulasi lokal. Tidak dapat dibeli, ditransfer, atau diuangkan.')">ⓘ INFO POIN</button>
-  </div>
-  <div class="ticker">📢 Selamat datang di PANEN4D Arcade Demo — hiburan mini menggunakan poin virtual, tanpa transaksi uang sungguhan.</div>
-  <section class="hero">
-    <div class="hero-copy"><div class="eyebrow">Arcade • Mini Games • Fun</div><h1>PANEN4D</h1><p>Jelajahi koleksi mini game, tantang ingatan, dan nikmati permainan santai dalam satu halaman.</p><a class="hero-cta" href="#games">JELAJAHI PERMAINAN</a></div>
-    <div class="hero-art" aria-hidden="true">🏆</div>
-  </section>
-
-  <div class="section-head"><h2>KATEGORI PERMAINAN</h2><span>Pilih kategori</span></div>
-  <section class="categories">
-    <div class="category active"><b>🎰</b>Mesin Arcade</div><div class="category"><b>🃏</b>Kartu</div><div class="category"><b>⚽</b>Olahraga</div><div class="category"><b>🧩</b>Puzzle</div>
-  </section>
-
-  <div class="section-head"><h2>KATEGORI PENYEDIA</h2><span>Geser untuk melihat →</span></div>
-  <div class="provider-strip" id="providerStrip">
-    <button class="provider active" data-provider="Semua" onclick="filterProvider('Semua',this)"><span>▦</span>SEMUA</button>
-    <button class="provider" data-provider="Play" onclick="filterProvider('Play',this)"><span>🔥</span>PLAY</button>
-    <button class="provider" data-provider="PG Soft" onclick="filterProvider('PG Soft',this)"><span>PG</span>PG SOFT</button>
-    <button class="provider" data-provider="SG Games" onclick="filterProvider('SG Games',this)"><span>🌈</span>SG GAMES</button>
-    <button class="provider" data-provider="Lainnya" onclick="filterProvider('Lainnya',this)"><span>🎮</span>LAINNYA</button>
-  </div>
-
-  <div class="section-head" id="games"><h2>KOLEKSI PERMAINAN</h2><span id="gameCount">4 permainan demo</span></div>
-  <div class="search-wrap"><input id="gameSearch" type="search" placeholder="Cari nama permainan..." oninput="renderCatalog()"><span>⌕</span></div>
-  <div class="catalog" id="catalog">
-    <article class="catalog-card" data-name="Majestic Empire" data-provider="PG Soft"><div class="art empire">👑<br>Majestic Empire</div><div class="game-name">Majestic Empire</div><div class="provider-name">PG Soft • Ilustrasi demo</div><button class="favorite" onclick="toggleFavorite(this)">☆ Favoritkan</button></article>
-    <article class="catalog-card" data-name="Mahjong Ways" data-provider="PG Soft"><div class="art mahjong">🀄<br>Mahjong Ways</div><div class="game-name">Mahjong Ways</div><div class="provider-name">PG Soft • Ilustrasi demo</div><button class="favorite" onclick="toggleFavorite(this)">☆ Favoritkan</button></article>
-    <article class="catalog-card" data-name="Mahjong Ways 2" data-provider="PG Soft"><div class="art mahjong2">🐉<br>Mahjong Ways 2</div><div class="game-name">Mahjong Ways 2</div><div class="provider-name">PG Soft • Ilustrasi demo</div><button class="favorite" onclick="toggleFavorite(this)">☆ Favoritkan</button></article>
-    <article class="catalog-card" data-name="Wild Ape #3258" data-provider="PG Soft"><div class="art ape">🐵<br>Wild Ape #3258</div><div class="game-name">Wild Ape #3258</div><div class="provider-name">PG Soft • Ilustrasi demo</div><button class="favorite" onclick="toggleFavorite(this)">☆ Favoritkan</button></article>
-  </div>
-
-  <section class="panel" id="account">
-    <h2>👤 PROFIL DEMO</h2><p>Buat nama panggilan lokal untuk ditampilkan pada sesi ini. Tidak perlu memasukkan kata sandi atau data pribadi.</p>
-    <input class="field" id="nickname" maxlength="24" placeholder="Nama panggilan">
-    <button class="primary" onclick="saveProfile()">Simpan Profil Demo</button>
-    <div class="profile-line" id="profileStatus">Belum ada profil yang dibuat.</div>
-  </section>
-
-  <div class="section-head"><h2>MAIN SEKARANG</h2><span>Mini game gratis</span></div>
-  <div class="game-tabs"><button class="selected" onclick="showGame('spinGame',this)">☕ Mesin Kopi</button><button onclick="showGame('memoryGame',this)">🧠 Cocokkan Ikon</button><button onclick="showGame('quizGame',this)">⚽ Kuis Olahraga</button></div>
-  <section class="game" id="spinGame"><h2>☕ Mesin Kopi — Simulasi</h2><div class="notice">Gunakan 10 poin virtual per putaran. Poin hanya untuk simulasi dan tidak memiliki nilai uang.</div><div class="reels"><div class="reel" id="r1">☕</div><div class="reel" id="r2">🍒</div><div class="reel" id="r3">⭐</div></div><div class="status" id="status">Tekan tombol untuk mencoba demo.</div><button class="spin" id="spin" onclick="spin()">MULAI • 10 POIN DEMO</button><p class="notice">Hiburan demo saja. Tidak ada deposit, penarikan, hadiah uang, taruhan uang, atau pembayaran.</p></section>
-  <section class="game hidden" id="memoryGame"><h2>🧠 Cocokkan Ikon</h2><p class="notice">Temukan pasangan ikon yang sama. Puzzle gratis tanpa taruhan.</p><div class="memory-grid" id="memoryGrid"></div><div class="status" id="memoryStatus">Pilih dua kartu untuk mulai.</div><button class="primary" onclick="startMemory()">Acak Ulang</button></section>
-  <section class="game hidden" id="quizGame"><h2>⚽ Kuis Olahraga</h2><p id="question" class="profile-line">Olahraga apa yang menggunakan raket dan kok?</p><div class="game-tabs" id="quizChoices"><button onclick="answerQuiz('Tenis')">Tenis</button><button onclick="answerQuiz('Bulu tangkis')">Bulu tangkis</button><button onclick="answerQuiz('Sepak bola')">Sepak bola</button></div><div class="status" id="quizStatus">Pilih jawaban yang benar.</div><button class="primary" onclick="nextQuestion()">Pertanyaan Berikutnya</button></section>
-  <div class="footer-note">PANEN4D Arcade Demo · Poin virtual tidak memiliki nilai uang · Bukan layanan taruhan atau transaksi.</div>
-</main>
-<footer class="bottom-nav"><a href="#home"><b>⌂</b>Beranda</a><a href="#account"><b>👤</b>Akun Demo</a><a href="#games"><b>🎮</b>Game</a><a href="daftar.html"><b>✚</b>Daftar</a><a href="#help" onclick="showHelp(event)"><b>ⓘ</b>Bantuan</a></footer>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">PANEN4D<small>ARCADE DEMO</small></a><div class="spacer"></div><div class="points">🪙 <span id="pointsTop">1.000</span> POIN DEMO</div><nav class="navlinks desktop"><a class="active" href="#home">Beranda</a><a href="daftar.html">Daftar / Masuk</a><a href="#games">Permainan</a></nav><button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button></div><nav id="mobileMenu" class="navlinks" style="display:none;justify-content:flex-end;padding:0 14px 12px"><a href="#home" onclick="toggleMenu()">Beranda</a><a href="daftar.html">Daftar / Masuk</a><a href="#games" onclick="toggleMenu()">Permainan</a></nav></header>
+<main id="home"><div class="ticker">📢 Selamat datang di PANEN4D Arcade Demo — bermain santai dengan poin virtual, tanpa transaksi uang.</div>
+<section class="hero"><div class="hero-copy"><div class="eyebrow">ARCADE • SPIN • FUN</div><h1>PANEN4D</h1><p>Temukan mini game, asah ingatan, jawab kuis, dan kumpulkan poin virtual. Semua permainan hanya untuk hiburan demo.</p><a class="btn" href="#games">JELAJAHI PERMAINAN</a></div><div class="hero-art">☕</div></section>
+<div class="quick"><a href="daftar.html">＋ BUAT PROFIL DEMO</a><a href="#account">◎ AKUN & POIN</a></div>
+<div class="section-head"><h2>KATEGORI PERMAINAN</h2><span>4 kategori demo</span></div><div class="categories"><div class="category"><b>🧩</b>Puzzle</div><div class="category"><b>🃏</b>Kartu</div><div class="category"><b>⚽</b>Olahraga</div><div class="category"><b>🧠</b>Asah Otak</div></div>
+<div class="section-head"><h2>KATEGORI KATALOG</h2><span>Pilih kategori</span></div><div class="providers" id="providerFilters"><button class="provider active" onclick="filterProvider('Semua',this)"><span>▦</span>SEMUA</button><button class="provider" onclick="filterProvider('Puzzle',this)"><span>🧩</span>PUZZLE</button><button class="provider" onclick="filterProvider('Kartu',this)"><span>🃏</span>KARTU</button><button class="provider" onclick="filterProvider('Olahraga',this)"><span>⚽</span>OLAHRAGA</button><button class="provider" onclick="filterProvider('Asah Otak',this)"><span>🧠</span>ASAH OTAK</button></div>
+<section id="games"><div class="section-head"><h2>DAFTAR PERMAINAN</h2><span id="gameCount">6 permainan demo</span></div><div class="search"><input id="gameSearch" oninput="renderCatalog()" placeholder="⌕  Ketik nama permainan..."></div><div class="catalog" id="catalog">
+<article class="game-card" data-name="cocokkan ikon" data-category="Puzzle"><div class="art a">🧠<br>COCOKKAN IKON</div><div class="game-name">Cocokkan Ikon</div><div class="provider-name">Puzzle · Gratis</div><span class="tag">Asah memori</span></article>
+<article class="game-card" data-name="kuis olahraga" data-category="Olahraga"><div class="art b">⚽<br>SPORT QUIZ</div><div class="game-name">Kuis Olahraga</div><div class="provider-name">Olahraga · Gratis</div><span class="tag">Kuis pengetahuan</span></article>
+<article class="game-card" data-name="susun kata" data-category="Asah Otak"><div class="art c">🔤<br>SUSUN KATA</div><div class="game-name">Susun Kata</div><div class="provider-name">Asah Otak · Gratis</div><span class="tag">Tantangan kata</span></article>
+<article class="game-card" data-name="tebak emoji" data-category="Kartu"><div class="art d">🎴<br>TEBAK EMOJI</div><div class="game-name">Tebak Emoji</div><div class="provider-name">Kartu · Gratis</div><span class="tag">Tebak gambar</span></article>
+<article class="game-card" data-name="tantangan angka" data-category="Asah Otak"><div class="art e">🔢<br>TANTANGAN ANGKA</div><div class="game-name">Tantangan Angka</div><div class="provider-name">Asah Otak · Gratis</div><span class="tag">Logika</span></article>
+<article class="game-card" data-name="pasangan kartu" data-category="Kartu"><div class="art f">🃏<br>PASANGAN KARTU</div><div class="game-name">Pasangan Kartu</div><div class="provider-name">Kartu · Gratis</div><span class="tag">Puzzle kartu</span></article>
+</div></section>
+<section id="account" class="panel"><h2>👤 AKUN DEMO & POIN</h2><div class="profile-grid"><div><div class="profile-line" id="profileName">Kamu sedang menggunakan mode pengunjung.</div><div class="profile-line">Saldo poin virtual: <strong id="pointsProfile">1.000</strong></div><a class="btn" href="daftar.html">DAFTAR / MASUK DEMO</a><button class="btn secondary" onclick="logoutDemo()" style="margin-left:6px">Keluar</button></div><div><p class="notice">Profil dan poin disimpan di penyimpanan browser perangkat ini saja. Menghapus data browser dapat menghapus progres. Tidak ada akun server atau kata sandi.</p></div></div></section>
+<section class="panel"><h2>📜 RIWAYAT POIN VIRTUAL</h2><table class="history"><thead><tr><th>Aktivitas</th><th>Perubahan</th><th>Saldo</th></tr></thead><tbody id="historyRows"><tr><td>Saldo awal demo</td><td class="positive">+1.000</td><td>1.000</td></tr></tbody></table></section>
+<div class="section-head"><h2>MAIN SEKARANG</h2><span>Mini game gratis</span></div><div class="game-tabs"><button class="selected" onclick="showGame('memoryGame',this)">🧠 Cocokkan Ikon</button><button onclick="showGame('quizGame',this)">⚽ Kuis Olahraga</button><button onclick="showGame('wordGame',this)">🔤 Susun Kata</button></div>
+<section class="gamebox" id="memoryGame"><h2>🧠 Cocokkan Ikon</h2><p class="notice">Temukan delapan pasangan ikon yang sama. Selesaikan tantangan untuk mendapatkan 20 poin demo (sekali per sesi permainan).</p><div class="memory-grid" id="memoryGrid"></div><div class="status" id="memoryStatus">Pilih dua kartu untuk mulai.</div><button class="btn secondary" onclick="startMemory()">Acak Ulang</button></section>
+<section class="gamebox hidden" id="quizGame"><h2>⚽ Kuis Olahraga</h2><p id="question" class="profile-line">Olahraga apa yang menggunakan raket dan kok?</p><div id="quizChoices"></div><div class="status" id="quizStatus">Pilih jawaban yang benar.</div><button class="btn secondary" onclick="nextQuestion()">Pertanyaan Berikutnya</button></section>
+<section class="gamebox hidden" id="wordGame"><h2>🔤 Susun Kata</h2><p class="profile-line">Susun huruf berikut menjadi nama buah.</p><div style="font-size:30px;letter-spacing:7px;color:var(--gold2);font-weight:900">P E L A</div><input class="field" id="wordAnswer" placeholder="Ketik jawaban" style="max-width:280px;margin:12px auto"><br><button class="btn" onclick="checkWord()">PERIKSA</button><div class="status" id="wordStatus"></div></section>
+<div class="footer">PANEN4D Arcade Demo · Poin virtual tidak memiliki nilai uang.<br>Bukan layanan taruhan, perjudian, deposit, penarikan, atau transaksi pembayaran.</div></main>
+<footer class="bottom-nav"><a href="#home"><b>⌂</b>Beranda</a><a href="#account"><b>👤</b>Akun Demo</a><a href="#games"><b>🎮</b>Game</a><a href="daftar.html"><b>✚</b>Daftar</a><a href="#help" onclick="alert('Semua fitur PANEN4D ini hanya simulasi lokal. Poin tidak dapat diuangkan.')"><b>ⓘ</b>Bantuan</a></footer>
 <script>
-let credits=1000;
-const symbols=["☕","🍒","⭐","🍋","🔔","🍀"];
-function toggleMenu(){const m=document.getElementById('mobileMenu');m.style.display=m.style.display==='flex'?'none':'flex'}
-function showHelp(e){e.preventDefault();alert('PANEN4D Arcade Demo: semua permainan dan poin hanya simulasi lokal. Tidak ada transaksi uang.')}
-function saveProfile(){const n=document.getElementById('nickname').value.trim();document.getElementById('profileStatus').textContent=n?'Profil demo aktif: '+n+' (hanya tersimpan selama halaman dibuka).':'Masukkan nama panggilan terlebih dahulu.'}
-function showGame(id,btn){['spinGame','memoryGame','quizGame'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.game-tabs button').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected')}
-const icons=['☕','⭐','🍀','⚽','🎲','🍋','🎯','🎵'];let first=null,locked=false,found=0;
-function startMemory(){const deck=[...icons,...icons].sort(()=>Math.random()-.5),grid=document.getElementById('memoryGrid');first=null;locked=false;found=0;grid.innerHTML='';document.getElementById('memoryStatus').textContent='Temukan 8 pasangan ikon.';deck.forEach(v=>{const b=document.createElement('button');b.className='tile';b.textContent='?';b.dataset.value=v;b.onclick=()=>flipTile(b);grid.appendChild(b)})}
-function flipTile(b){if(locked||b.disabled||b===first)return;b.textContent=b.dataset.value;b.disabled=true;if(!first){first=b;return}if(first.dataset.value===b.dataset.value){found++;first=null;if(found===8)document.getElementById('memoryStatus').textContent='Hebat! Semua pasangan ditemukan 🎉'}else{locked=true;const prev=first;first=null;setTimeout(()=>{prev.textContent='?';b.textContent='?';prev.disabled=false;b.disabled=false;locked=false},650)}}
-let activeProvider='Semua';
-function filterProvider(provider,btn){activeProvider=provider;document.querySelectorAll('.provider').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderCatalog()}
-function renderCatalog(){const term=document.getElementById('gameSearch').value.toLowerCase();let shown=0;document.querySelectorAll('.catalog-card').forEach(card=>{const matchName=card.dataset.name.toLowerCase().includes(term);const matchProvider=activeProvider==='Semua'||card.dataset.provider===activeProvider;card.classList.toggle('hidden-card',!(matchName&&matchProvider));if(matchName&&matchProvider)shown++});let empty=document.getElementById('emptyGames');if(!shown&&!empty){empty=document.createElement('div');empty.id='emptyGames';empty.className='empty-games';empty.textContent='Permainan tidak ditemukan.';document.getElementById('catalog').appendChild(empty)}else if(shown&&empty)empty.remove();document.getElementById('gameCount').textContent=shown+' permainan demo'}
-function toggleFavorite(btn){const on=btn.classList.toggle('on');btn.textContent=on?'★ Favorit':'☆ Favoritkan'}
-const questions=[['Olahraga apa yang menggunakan raket dan kok?','Bulu tangkis',['Tenis','Bulu tangkis','Sepak bola']],['Berapa pemain satu tim sepak bola di lapangan?','11',['5','11','7']],['Dalam basket, bola dimasukkan ke dalam apa?','Ring',['Gawang','Ring','Net']]];let q=0;
-function renderQuiz(){document.getElementById('question').textContent=questions[q][0];document.getElementById('quizChoices').innerHTML=questions[q][2].map(v=>`<button onclick="answerQuiz('${v}')">${v}</button>`).join('');document.getElementById('quizStatus').textContent='Pilih jawaban yang benar.'}
-function answerQuiz(v){document.getElementById('quizStatus').textContent=v===questions[q][1]?'Benar! 🎉':'Belum tepat, coba lagi.'}
-function nextQuestion(){q=(q+1)%questions.length;renderQuiz()}
-function spin(){if(credits<10){document.getElementById('status').textContent='Poin demo habis. Muat ulang halaman untuk mengatur ulang.';return}credits-=10;document.getElementById('credits').textContent=credits.toLocaleString('id-ID');const btn=document.getElementById('spin');btn.disabled=true;document.getElementById('status').textContent='Mengacak simbol...';let count=0;const timer=setInterval(()=>{['r1','r2','r3'].forEach(id=>document.getElementById(id).textContent=symbols[Math.floor(Math.random()*symbols.length)]);count++;if(count>9){clearInterval(timer);const a=['r1','r2','r3'].map(id=>document.getElementById(id).textContent);if(a[0]===a[1]&&a[1]===a[2]){credits+=50;document.getElementById('status').textContent='Kombinasi cocok! +50 poin demo 🎉'}else document.getElementById('status').textContent='Putaran selesai — coba mini game lainnya.';document.getElementById('credits').textContent=credits.toLocaleString('id-ID');btn.disabled=false}},100)}
-startMemory();
-</script>
-</body>
-</html>
+const KEY='panen4d_demo_v3';let data=loadData();function loadData(){try{return JSON.parse(localStorage.getItem(KEY))||{user:'',points:1000,history:[{label:'Saldo awal demo',change:1000,balance:1000}]}}catch(e){return{user:'',points:1000,history:[{label:'Saldo awal demo',change:1000,balance:1000}]}}}function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAccount()}function fmt(n){return Number(n).toLocaleString('id-ID')}function renderAccount(){document.getElementById('pointsTop').textContent=fmt(data.points);document.getElementById('pointsProfile').textContent=fmt(data.points);document.getElementById('profileName').textContent=data.user?'Profil demo aktif: '+data.user:'Kamu sedang menggunakan mode pengunjung.';let rows=document.getElementById('historyRows');rows.innerHTML='';data.history.slice(0,8).forEach(h=>{let tr=document.createElement('tr');let a=document.createElement('td'),b=document.createElement('td'),c=document.createElement('td');a.textContent=h.label;b.textContent=(h.change>0?'+':'')+fmt(h.change);b.className=h.change>=0?'positive':'';c.textContent=fmt(h.balance);tr.append(a,b,c);rows.appendChild(tr)})}function addPoints(n,label){data.points+=n;data.history.unshift({label,change:n,balance:data.points});save()}function logoutDemo(){data.user='';save()}function toggleMenu(){let m=document.getElementById('mobileMenu');m.style.display=m.style.display==='flex'?'none':'flex'}let activeCategory='Semua';function filterProvider(cat,btn){activeCategory=cat;document.querySelectorAll('.provider').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderCatalog()}function renderCatalog(){let term=document.getElementById('gameSearch').value.toLowerCase(),count=0;document.querySelectorAll('.game-card').forEach(c=>{let ok=c.dataset.name.includes(term)&&(activeCategory==='Semua'||c.dataset.category===activeCategory);c.classList.toggle('hidden',!ok);if(ok)count++});document.getElementById('gameCount').textContent=count+' permainan demo';}function showGame(id,btn){['memoryGame','quizGame','wordGame'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.game-tabs button').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected')}
+const icons=['☕','⭐','🍀','⚽','🎲','🍋','🎯','🎵'];let first=null,locked=false,found=0,memoryAwarded=false;function startMemory(){const deck=[...icons,...icons].sort(()=>Math.random()-.5),grid=document.getElementById('memoryGrid');first=null;locked=false;found=0;memoryAwarded=false;grid.innerHTML='';document.getElementById('memoryStatus').textContent='Temukan 8 pasangan ikon.';deck.forEach(v=>{let b=document.createElement('button');b.className='tile';b.textContent='?';b.dataset.value=v;b.onclick=()=>flipTile(b);grid.appendChild(b)})}function flipTile(b){if(locked||b.disabled||b===first)return;b.textContent=b.dataset.value;b.disabled=true;if(!first){first=b;return}if(first.dataset.value===b.dataset.value){found++;first=null;if(found===8){document.getElementById('memoryStatus').textContent='Hebat! Semua pasangan ditemukan 🎉';if(!memoryAwarded){memoryAwarded=true;addPoints(20,'Bonus menyelesaikan puzzle')}}}else{locked=true;let prev=first;first=null;setTimeout(()=>{prev.textContent='?';b.textContent='?';prev.disabled=false;b.disabled=false;locked=false},650)}}
+const questions=[['Olahraga apa yang menggunakan raket dan kok?','Bulu tangkis',['Tenis','Bulu tangkis','Sepak bola']],['Berapa pemain satu tim sepak bola di lapangan?','11',['5','11','7']],['Dalam basket, bola dimasukkan ke dalam apa?','Ring',['Gawang','Ring','Net']]];let q=0,answered={};function renderQuiz(){document.getElementById('question').textContent=questions[q][0];let box=document.getElementById('quizChoices');box.innerHTML='';questions[q][2].forEach(v=>{let b=document.createElement('button');b.className='choice';b.textContent=v;b.onclick=()=>answerQuiz(v);box.appendChild(b)});document.getElementById('quizStatus').textContent='Pilih jawaban yang benar.'}function answerQuiz(v){if(answered[q]){document.getElementById('quizStatus').textContent='Pertanyaan ini sudah dijawab.';return}if(v===questions[q][1]){answered[q]=true;document.getElementById('quizStatus').textContent='Benar! +5 poin demo 🎉';addPoints(5,'Bonus menjawab kuis')}else document.getElementById('quizStatus').textContent='Belum tepat, coba lagi.'}function nextQuestion(){q=(q+1)%questions.length;renderQuiz()}function checkWord(){let v=document.getElementById('wordAnswer').value.trim().toLowerCase();if(v==='apel'){document.getElementById('wordStatus').textContent='Benar! +5 poin demo 🎉';if(!window.wordAwarded){window.wordAwarded=true;addPoints(5,'Bonus susun kata')}}else document.getElementById('wordStatus').textContent='Belum tepat. Coba susun hurufnya lagi.'}
+renderAccount();startMemory();renderQuiz();
+</script></body></html>
